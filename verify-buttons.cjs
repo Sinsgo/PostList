@@ -803,6 +803,11 @@ async function exercise() {
       assert.equal(p.attachments[0].key, firstKey);
     });
     await nav("回收站");
+    assert.equal((await read()).posts.filter((p) => p.deleted).length, 1);
+    assert.equal(await loc("article").count(), 1);
+    await textIs("article b", title);
+    await textIs("nav > button.active small", "1");
+    assert.equal(await loc(".title").inputValue(), title);
     if (entry === 28) await more();
     await hit(
       entry,

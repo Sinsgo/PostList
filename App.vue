@@ -331,7 +331,8 @@ const missing = (p: Post) => {
   );
 };
 function match(p: Post, v: string) {
-  if (p.deleted) return v === "回收站";
+  if (v === "回收站") return p.deleted;
+  if (p.deleted) return false;
   if (v.startsWith("系列/")) return p.series === v.slice(3);
   if (v === "已发布") return published(p);
   if (published(p)) return false;
@@ -354,7 +355,7 @@ function match(p: Post, v: string) {
       return p.status === "草稿" || !p.body.trim();
 
     default:
-      return p.category === v.slice(3);
+      return v.startsWith("分类/") && p.category === v.slice(3);
   }
 }
 const count = (v: string) =>
